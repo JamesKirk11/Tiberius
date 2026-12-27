@@ -3,11 +3,12 @@ Installation
 
 .. _installation:
 
-If you use conda environments, I recommend first making a new conda environment:
+Tiberius requires Python 3.11 or newer. If you use conda, you can create a
+fresh environment with Python 3.12:
 
 .. code-block:: bash
 
-   conda create -n Tiberius python=3.8
+   conda create -n Tiberius python=3.12
    conda activate Tiberius
 
 
@@ -17,18 +18,18 @@ Next you'll need to download the repository from GitHub, cd into the directory a
 
    git clone https://github.com/JamesKirk11/Tiberius.git
    cd Tiberius
-   pip install -e .
+   python -m pip install -e .
 
 
 .. note::
 
-       You may encounter an issue with installing ``george'' (the Gaussian Process package). If so, install ``george'' before trying to install ``Tiberius'', by doing the following
+   If the Gaussian process package ``george`` fails to install, install it
+   from conda-forge and retry from the ``Tiberius`` directory:
 
-       .. code-block:: bash
+   .. code-block:: bash
 
-           conda install -c conda-forge george
-
-      Then you can try again with the above installation.
+      conda install -c conda-forge george
+      python -m pip install -e .
 
 After this, you'll want to add the following to your ``~/.bashrc`` file (or equivalent):
 
